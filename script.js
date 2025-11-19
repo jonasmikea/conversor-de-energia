@@ -2,46 +2,33 @@ function handleConvert() {
     const valor = parseFloat(document.getElementById("valor").value);
     const unidadeOrigem = document.getElementById("origem").value;
 
-    // Verificação: valor inválido, zero ou negativo
+    // Verifica se valor é válido, positivo e > zero
     if (isNaN(valor) || valor <= 0) {
         alert("Por favor, insira um valor maior que zero.");
         return;
     }
 
-    let resultado;
+    // Mapa de conversão: todos os fatores baseados em Joule
+    const fatores = {
+        joule: 1,
+        caloria: 4.184,        // 1 cal = 4.184 J
+        kwh: 3600000           // 1 kWh = 3.6 × 10⁶ J
+    };
 
-    switch (unidadeOrigem) {
-        case "joule":
-            console.log("Convertendo de Joule...");
+    // Verifica se a unidade existe no mapa
+    if (!fatores[unidadeOrigem]) {
+        console.log("Unidade não reconhecida.");
+        return;
+    }
 
-            const paraCaloria = valor / 4.184;
-            const paraKWh = valor / 3600000;
+    // Converte o valor para Joules
+    const valorEmJoules = valor * fatores[unidadeOrigem];
 
-            console.log(`${valor} J = ${paraCaloria} cal`);
-            console.log(`${valor} J = ${paraKWh} kWh`);
-            break;
+    console.log(`Valor digitado em Joules: ${valorEmJoules} J`);
 
-        case "caloria":
-            console.log("Convertendo de Caloria...");
-
-            const paraJoule = valor * 4.184;
-            const calParaKWh = (valor * 4.184) / 3600000;
-
-            console.log(`${valor} cal = ${paraJoule} J`);
-            console.log(`${valor} cal = ${calParaKWh} kWh`);
-            break;
-
-        case "kwh":
-            console.log("Convertendo de kWh...");
-
-            const kwhParaJoule = valor * 3600000;
-            const kwhParaCaloria = (valor * 3600000) / 4.184;
-
-            console.log(`${valor} kWh = ${kwhParaJoule} J`);
-            console.log(`${valor} kWh = ${kwhParaCaloria} cal`);
-            break;
-
-        default:
-            console.log("Unidade não reconhecida.");
+    // Converte de Joules para TODAS as outras unidades
+    for (const unidade in fatores) {
+        const convertido = valorEmJoules / fatores[unidade];
+        console.log(`${valor} ${unidadeOrigem} = ${convertido} ${unidade}`);
     }
 }
