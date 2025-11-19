@@ -1,0 +1,55 @@
+/* style.css — V1.0.0
+   Font legível e background alternativo (não branco)
+*/
+
+:root{
+  --bg: #f0f4f8;      /* fundo da página (não branco) */
+  --card: #ffffff;    /* fundo dos cards/caixas */
+  --text: #0f1724;    /* cor do texto */
+  --muted: #6b7280;   /* texto secundário */
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+
+  /* Font-family legível: prefer system fonts com fallback */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 480px;
+  margin: 40px auto;
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* pequenas melhorias para inputs/selects */
+input[type="number"],
+select,
+button {
+  font-family: inherit; /* mantém consistência com a fonte da página */
+  font-size: 16px;
+  line-height: 1.3;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  box-sizing: border-box;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
