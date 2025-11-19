@@ -1,12 +1,18 @@
 /* style.css — V1.0.0
    Font legível e background alternativo (não branco)
 */
+:root {
+    /* Fundo geral da página */
+    --bg-color: #eef2f7;
 
-:root{
-  --bg: #f0f4f8;      /* fundo da página (não branco) */
-  --card: #ffffff;    /* fundo dos cards/caixas */
-  --text: #0f1724;    /* cor do texto */
-  --muted: #6b7280;   /* texto secundário */
+    /* Texto principal e secundário */
+    --text-color: #1e293b;      /* azul escuro suave */
+    --text-muted: #64748b;      /* cinza-azulado */
+
+    /* Botões */
+    --btn-bg: #3b82f6;          /* azul vivo */
+    --btn-bg-hover: #2563eb;    /* azul mais intenso */
+    --btn-text: #ffffff;        /* branco */
 }
 
 html, body {
@@ -52,4 +58,23 @@ label {
   color: var(--muted);
   font-weight: 600;
   font-size: 14px;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+button {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    
+}
+
+button:hover {
+    background: var(--btn-bg-hover);
 }
