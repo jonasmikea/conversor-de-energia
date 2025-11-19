@@ -8,14 +8,13 @@ function handleConvert() {
         return;
     }
 
-    // Mapa de conversão: todos os fatores baseados em Joule
+    // Mapa de conversão: base em Joule
     const fatores = {
         joule: 1,
-        caloria: 4.184,        // 1 cal = 4.184 J
-        kwh: 3600000           // 1 kWh = 3.6 × 10⁶ J
+        caloria: 4.184,
+        kwh: 3600000
     };
 
-    // Verifica se a unidade existe no mapa
     if (!fatores[unidadeOrigem]) {
         console.log("Unidade não reconhecida.");
         return;
@@ -24,11 +23,21 @@ function handleConvert() {
     // Converte o valor para Joules
     const valorEmJoules = valor * fatores[unidadeOrigem];
 
-    console.log(`Valor digitado em Joules: ${valorEmJoules} J`);
+    console.log(`Valor em Joules: ${valorEmJoules} J`);
 
-    // Converte de Joules para TODAS as outras unidades
+    // Conversão final para todas unidades
     for (const unidade in fatores) {
-        const convertido = valorEmJoules / fatores[unidade];
+        let convertido = valorEmJoules / fatores[unidade];
+
+        // --- BUGFIX SIMULADO ---
+        // Ajuste no arredondamento para a unidade "caloria"
+        // Antes: sem arredondamento
+        // Depois: arredonda para 6 casas decimais (ajuste de precisão)
+        if (unidade === "caloria") {
+            convertido = parseFloat(convertido.toFixed(6));
+            console.log("Bugfix aplicado: arredondamento ajustado para calorias.");
+        }
+
         console.log(`${valor} ${unidadeOrigem} = ${convertido} ${unidade}`);
     }
 }
