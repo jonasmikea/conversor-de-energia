@@ -1,7 +1,8 @@
 function handleConvert() {
     const valor = parseFloat(document.getElementById("valor").value);
     const unidadeOrigem = document.getElementById("origem").value;
-    const unidadeDestino = document.getElementById("destino").value; // NOVO: Captura a unidade de destino
+    const unidadeDestino = document.getElementById("destino").value; 
+    // NOVO: Captura a unidade de destino
 
     // 1. Verifica se o valor é válido
     if (isNaN(valor) || valor <= 0) {
@@ -34,7 +35,8 @@ function handleConvert() {
     const resultadoFormatado = convertido.toFixed(6); // Arredonda para 6 casas decimais
 
     document.getElementById("resultado").innerText = 
-        `${valor} ${unidadeOrigem.toUpperCase()} = ${resultadoFormatado} ${unidadeDestino.toUpperCase()}`;
+        `${valor} ${unidadeOrigem.toUpperCase()} = ${resultadoFormatado} 
+        ${unidadeDestino.toUpperCase()}`;
 
     // O console.log da v1.0.0 (após o merge) foi removido.
 }

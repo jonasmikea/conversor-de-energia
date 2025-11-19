@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<script src="script.js"></script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,8 +39,16 @@
         <label for="valor">Valor:</label>
         <input type="number" id="valor" placeholder="Digite um valor">
 
-        <label for="origem">Unidade de origem:</label><select id="origem"><option value="joule">Joule (J)</option><option value="caloria">Caloria (cal)</option><option value="kwh">Quilowatt-hora (kWh)</option></select><label for="destino">Unidade de destino:</label><select id="destino"><option value="joule">Joule (J)</option><option value="caloria">Caloria (cal)</option><option value="kwh">Quilowatt-hora (kWh)</option></select>
-        <button onclick="handleConvert()">Converter</button><p id="resultado"></p></div>
+        <label for="origem">Unidade de origem:</label>
+        <select id="origem"><option value="joule">Joule (J)</option>
+        <option value="caloria">Caloria (cal)</option>
+        <option value="kwh">Quilowatt-hora (kWh)</option></select>
+        <label for="destino">Unidade de destino:</label><select id="destino">
+        <option value="joule">Joule (J)</option><option value="caloria">Caloria (cal)
+        </option><option value="kwh">Quilowatt-hora (kWh)</option></select>
+        <button onclick="handleConvert()">Converter</button><p id="resultado">
+
+        </p></div>
 
     </div>
 
