@@ -38,13 +38,8 @@
         <label for="valor">Valor:</label>
         <input type="number" id="valor" placeholder="Digite um valor">
 
-        <label for="origem">Unidade de origem:</label>
-        <select id="origem">
-            <option value="joule">Joule (J)</option>
-            <option value="caloria">Caloria (cal)</option>
-            <option value="kwh">Quilowatt-hora (kWh)</option>
-        </select>
-        <button onclick="handleConvert()">Converter</button>
+        <label for="origem">Unidade de origem:</label><select id="origem"><option value="joule">Joule (J)</option><option value="caloria">Caloria (cal)</option><option value="kwh">Quilowatt-hora (kWh)</option></select><label for="destino">Unidade de destino:</label><select id="destino"><option value="joule">Joule (J)</option><option value="caloria">Caloria (cal)</option><option value="kwh">Quilowatt-hora (kWh)</option></select>
+        <button onclick="handleConvert()">Converter</button><p id="resultado"></p></div>
 
     </div>
 
