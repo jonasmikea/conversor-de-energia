@@ -1,12 +1,26 @@
 function handleConvert() {
-    // Captura o valor numérico digitado
     const valor = parseFloat(document.getElementById("valor").value);
-
-    // Captura a unidade de origem selecionada
     const unidadeOrigem = document.getElementById("origem").value;
 
-    console.log("Valor:", valor);
-    console.log("Unidade de origem:", unidadeOrigem);
+    if (isNaN(valor)) {
+        console.log("Digite um valor válido.");
+        return;
+    }
 
-    // Aqui você continuará o cálculo depois
+    let resultado;
+
+    // Conversões entre Joule e Caloria
+    if (unidadeOrigem === "joule") {
+        // J → cal
+        resultado = valor / 4.184;
+        console.log(`${valor} Joules = ${resultado} Calorias`);
+    } 
+    else if (unidadeOrigem === "caloria") {
+        // cal → J
+        resultado = valor * 4.184;
+        console.log(`${valor} Calorias = ${resultado} Joules`);
+    } 
+    else {
+        console.log("Unidade ainda não implementada.");
+    }
 }
